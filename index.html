@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Style Website</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f2f2f2;
+}
+
+.navbar{
+    background:#131921;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#f3a847;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:bold;
+}
+
+.page{
+    display:none;
+    min-height:100vh;
+    padding:60px;
+    background:white;
+}
+
+.page h1{
+    margin-bottom:30px;
+}
+
+
+
+#home{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    background:linear-gradient(135deg,#ff9966,#ff5e62,#8e2de2,#4a00e0);
+    background-size:400% 400%;
+    animation:gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+#home h1{
+    font-size:48px;
+    margin-bottom:20px;
+    letter-spacing:2px;
+}
+
+#home p{
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+.home-btn{
+    padding:12px 25px;
+    background:white;
+    color:#4a00e0;
+    border:none;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:25px;
+    transition:0.3s;
+}
+
+.home-btn:hover{
+    background:#131921;
+    color:white;
+}
+
+
+.product-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.product-card{
+    border:1px solid #ddd;
+    padding:15px;
+    text-align:center;
+    border-radius:8px;
+}
+
+.product-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+button{
+    background:#f3a847;
+    border:none;
+    padding:8px 15px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#ddb347;
+}
+
+
+#cart-items{
+    list-style:none;
+}
+
+#cart-items li{
+    margin-bottom:10px;
+    padding:10px;
+    border:1px solid #ccc;
+}
+</style>
+</head>
+
+<body>
+
+
+<div class="navbar">
+    <div class="logo">FASHION FIX</div>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#cart">Cart</a>
+        <a href="#about">About</a>
+    </div>
+</div>
+
+
+<div id="home" class="page">
+    <h1>Welcome to Our Store</h1>
+    <p>Discover Trendy Fashion Collections at Best Prices</p>
+    <button class="home-btn" onclick="window.location.hash='#products'">
+        Shop Now
+    </button>
+</div>
+
+
+<div id="products" class="page">
+    <h1>Products</h1>
+
+    <div class="product-container"></div>
+
+
+
+    <div class="product-container">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400">
+            <h3>Shirt</h3>
+            <p>₹500</p>
+            <button onclick="addToCart('Shirt',500)">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://plus.unsplash.com/premium_photo-1682125177822-63c27a3830ea?w=400">
+            <h3>Shoes</h3>
+            <p>₹800</p>
+            <button onclick="addToCart('Shoes',800)">Add to Cart</button>
+        </div>
+
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1691991054594-c64b364a9fab?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8YnJhY2xldHxlbnwwfHwwfHx8MA%3D%3D">
+            <h3>braclets</h3>
+            <p>₹800</p>
+            <button onclick="addToCart('braclets',800)">Add to Cart</button>
+        </div>
+
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1614098097306-c67b8020c04e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8d29tZW4lMjBkcmVzc2VzfGVufDB8fDB8fHww">
+            <h3>kurti set</h3>
+            <p>₹500</p>
+            <button onclick="addToCart('kurti set',500)">Add to Cart</button>
+        </div>
+
+
+        
+        <div class="product-card">
+            <img src="https://plus.unsplash.com/premium_photo-1675186049366-64a655f8f537?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fGNsb3RoaW5nfGVufDB8fDB8fHww">
+
+            <h3>Blazer</h3>
+            <p>₹700</p>
+            <button onclick="addToCart('Blazer',700)">Add to Cart</button>
+        </div>
+
+
+          
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGNsb3RoaW5nfGVufDB8fDB8fHww">
+
+            <h3>white men shirt</h3>
+            <p>₹300</p>
+            <button onclick="addToCart('white men shirt',300)">Add to Cart</button>
+        </div>
+
+
+          
+        <div class="product-card">
+            <img src="https://plus.unsplash.com/premium_photo-1673758905770-a62f4309c43c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bW9kZWx8ZW58MHx8MHx8fDA%3D">
+            <h3>Jump-suits</h3>
+            <p>₹600</p>
+            <button onclick="addToCart('Jump-suits',600)">Add to Cart</button>
+        </div>
+
+
+
+          
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1602293589930-45aad59ba3ab?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHBhbnRzfGVufDB8fDB8fHww">
+            <h3>jeans</h3>
+            <p>₹599</p>
+            <button onclick="addToCart('jeans',599)">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://plus.unsplash.com/premium_photo-1673287635614-15e7553f830d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fHRyb3VzZXJzfGVufDB8fDB8fHww">
+            <h3>trendy full set</h3>
+            <p>₹800</p>
+            <button onclick="addToCart('trendy full set',800)">Add to Cart</button>
+        </div>
+
+
+        
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1732708873078-ed3c181a435c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8c3dlYXQlMjBzaGlydHMlMjBmb3IlMjB3b21lbnxlbnwwfHwwfHx8MA%3D%3D">
+            <h3>sweat shirt</h3>
+            <p>₹599</p>
+            <button onclick="addToCart('sweat shirt',599)">Add to Cart</button>
+        </div>
+
+
+        
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1583744999783-efe9dc5eac91?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8b3ZlcnNpemVkJTIwdCUyMHNoaXJ0JTIwZm9yJTIwZ2lybHN8ZW58MHx8MHx8fDA%3D">
+            <h3>oversize tshirt</h3>
+            <p>₹350</p>
+            <button onclick="addToCart('oversize tshirt',350)">Add to Cart</button>
+        </div>
+
+
+        
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1660559525251-100a376dd8a0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y290dG9uJTIwd2VhciUyMGRyZXNzJTIwZm9yJTIwZ2lybHN8ZW58MHx8MHx8fDA%3D">
+            <h3>cotton wear dress</h3>
+            <p>₹560</p>
+            <button onclick="addToCart('cotton wear dress',560)">Add to Cart</button>
+        </div>
+
+
+        
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1584302052153-623ee529b70c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGNhcmdvJTIwcGFudHN8ZW58MHx8MHx8fDA%3D">
+            <h3>cargo pant</h3>
+            <p>₹950</p>
+            <button onclick="addToCart('cargo pant',950)">Add to Cart</button>
+        </div>
+
+
+        
+        <div class="product-card">
+            <img src="https://plus.unsplash.com/premium_photo-1671149028241-8e25ffee90dc?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8c2tpcnRzfGVufDB8fDB8fHww">
+            <h3>skirts</h3>
+            <p>₹500</p>
+            <button onclick="addToCart('skirts',500)">Add to Cart</button>
+        </div>
+
+        
+        <div class="product-card">
+            <img src="https://plus.unsplash.com/premium_photo-1708276238428-4131c56a5487?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fGtvcmVhbiUyMHRyZW5keSUyMGRyZXNzfGVufDB8fDB8fHww">
+            <h3>Korean dress</h3>
+            <p>₹700</p>
+            <button onclick="addToCart('korean dress',700)">Add to Cart</button>
+        </div>
+
+        
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1750231211705-e72271a66be8?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGtvcmVhbiUyMHRyZW5keSUyMGRyZXNzfGVufDB8fDB8fHww">
+            <h3>long frock</h3>
+            <p>₹599</p>
+            <button onclick="addToCart('long frock',599)">Add to Cart</button>
+        </div>
+
+        
+        <div class="product-card">
+            <img src="https://media.istockphoto.com/id/1418153131/photo/young-asian-woman-in-sporty-fashion.webp?a=1&b=1&s=612x612&w=0&k=20&c=6FCO5CIvsvsoLbFAuVR-dboADOGIy-7K365GPZQT2aM=">
+            <h3>crop top</h3>
+            <p>₹399</p>
+            <button onclick="addToCart('crop top',399)">Add to Cart</button>
+        </div>
+
+        
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1766994063823-ed214f883548?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dHJhZGl0aW9uYWwlMjBrdXJ0YSUyMHNldHxlbnwwfHwwfHx8MA%3D%3D">
+            <h3>kurta set'</h3>
+            <p>₹799</p>
+            <button onclick="addToCart('kurta set',799)">Add to Cart</button>
+        </div>
+
+        
+        <div class="product-card">
+            <img src="https://media.istockphoto.com/id/2182098792/photo/serio-of-studio-photos-of-woman-in-classic-basic-outfit-blue-jeans-and-white-tank-top.webp?a=1&b=1&s=612x612&w=0&k=20&c=KxYh9IrDIGLsb3MZzBOlg7u7kEFOkCDaCE4Xx1oJcq4=">
+            <h3>wide leg jeans</h3>
+            <p>₹699</p>
+            <button onclick="addToCart('wide leg jeans',699)">Add to Cart</button>
+        </div>
+
+        
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1762588120781-dfd237626645?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dHJlbmR5JTIwYXJyaXZhbHN8ZW58MHx8MHx8fDA%3D">
+            <h3>trendy dress</h3>
+            <p>₹899</p>
+            <button onclick="addToCart('trendy dress',899)">Add to Cart</button>
+        </div>
+
+        
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1722240265991-6a91f61357dd?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8Y29tYm9zJTIwZHJlc3NzJTIwZm9yJTIwd29tZW58ZW58MHx8MHx8fDA%3D">
+            <h3>combo dress</h3>
+            <p>₹599</p>
+            <button onclick="addToCart('combo dress',599)">Add to Cart</button>
+        </div>
+
+    </div>
+</div> 
+
+
+<div id="cart" class="page">
+    <h1>Shopping Cart</h1>
+
+    <ul id="cart-items"></ul>
+    <h3>Total: ₹<span id="total">0</span></h3>
+
+    
+    <button onclick="showCheckout()" style="margin-top:20px;">
+        Buy Now
+    </button>
+
+   
+    <div id="checkout-section" style="display:none; margin-top:30px; border-top:2px solid #ddd; padding-top:20px;">
+
+        <h2>Enter Delivery Details</h2>
+
+        <input type="text" id="customer-name" placeholder="Enter Your Name"
+        style="padding:8px; width:250px; margin-bottom:10px;"><br>
+
+        <input type="text" id="customer-address" placeholder="Enter Your Address"
+        style="padding:8px; width:250px; margin-bottom:10px;"><br>
+
+        <button onclick="placeOrder()">Place Order</button>
+
+        <p id="order-message" style="margin-top:15px; font-weight:bold; color:green;"></p>
+    </div>
+</div>
+  
+    <button onclick="showCheckout()" style="margin-top:20px; padding:10px 20px;">
+        Buy Now
+    </button>
+
+   
+    <div id="checkout-section" style="display:none; margin-top:30px; border-top:2px solid #ddd; padding-top:20px;">
+        <h2>Checkout Details</h2>
+
+        <input type="text" id="customer-name" placeholder="Enter Your Name" style="padding:8px; width:250px; margin-bottom:10px;"><br>
+        <input type="text" id="customer-address" placeholder="Enter Your Address" style="padding:8px; width:250px; margin-bottom:10px;"><br>
+
+        <button onclick="placeOrder()" style="padding:8px 20px;">
+            Place Order
+        </button>
+
+        <p id="order-message" style="margin-top:15px; font-weight:bold;"></p>
+    </div>
+</div>
+
+
+
+<div id="about" class="page">
+    <h1>About Us</h1>
+    <p>This is a demo Amazon-style website built in one index.html file but works like separate pages.</p>
+</div>
+
+<script>
+
+function showPage(){
+    let pages = document.querySelectorAll(".page");
+    pages.forEach(page => page.style.display="none");
+
+    let hash = window.location.hash || "#home";
+    let activePage = document.querySelector(hash);
+
+    if(activePage){
+        activePage.style.display="block";
+    }
+}
+
+window.addEventListener("hashchange", showPage);
+window.addEventListener("load", showPage);
+
+
+
+let cart = [];
+let total = 0;
+
+function addToCart(name, price){
+    cart.push({name, price});
+    total += price;
+    updateCart();
+}
+
+function updateCart(){
+    let cartItems = document.getElementById("cart-items");
+    cartItems.innerHTML = "";
+
+    cart.forEach(item=>{
+        let li = document.createElement("li");
+        li.textContent = item.name + " - ₹" + item.price;
+        cartItems.appendChild(li);
+    });
+
+    document.getElementById("total").innerText = total;
+}
+function showCheckout(){
+    if(cart.length === 0){
+        alert("Your cart is empty!");
+        return;
+    }
+
+    document.getElementById("checkout-section").style.display = "block";
+}
+
+function placeOrder(){
+    let name = document.getElementById("customer-name").value;
+    let address = document.getElementById("customer-address").value;
+
+    if(name === "" || address === ""){
+        alert("Please fill all details!");
+        return;
+    }
+
+   
+    document.getElementById("order-message").innerText =
+        "🎉 Your order placed successfully! Thank you, " + name + "!";
+
+   
+    cart = [];
+    total = 0;
+    updateCart();
+
+  
+    document.getElementById("customer-name").value = "";
+    document.getElementById("customer-address").value = "";
+
+   
+    setTimeout(()=>{
+        document.getElementById("checkout-section").style.display = "none";
+        document.getElementById("order-message").innerText = "";
+    },3000);
+}
+
+
+</script>
+
+</body>
+</html>
+    
+          
+
+           
+
+      
